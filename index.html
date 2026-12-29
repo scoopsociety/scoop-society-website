@@ -93,6 +93,14 @@
     .price-card { border: 1px solid var(--line); background: #202720; border-radius: var(--radius); padding: 27px; }
     .price-card.featured { background: var(--lime); color: var(--ink); border-color: var(--lime); transform: translateY(-9px); }
     .price-card .tag { font-size: 10px; font-weight: 950; letter-spacing: .14em; text-transform: uppercase; color: var(--lime); }
+    .price-card .price-amount { font-size: 32px; line-height: 1.1; font-weight: 950; letter-spacing: -.05em; color: white; margin: 10px 0 5px; min-height: 0; }
+    .price-card .price-amount small { font-size: 11px; font-weight: 700; letter-spacing: 0; }
+    .price-card.featured .price-amount { color: var(--ink); }
+    .price-details { margin-top: 28px; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: #202720; }
+    .price-details h3 { margin: 0 0 18px; font-size: 18px; }
+    .price-detail-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px 28px; }
+    .price-detail-grid strong { font-size: 13px; color: var(--lime); }
+    .price-detail-grid p { color: #b8c0b4; font-size: 12px; line-height: 1.6; margin: 6px 0 0; }
     .price-card.featured .tag { color: #526e28; }
     .price-card h3 { font-size: 22px; margin: 13px 0 9px; letter-spacing: -.04em; }
     .price-card p { font-size: 13px; line-height: 1.6; color: #b8c0b4; min-height: 62px; }
@@ -132,6 +140,7 @@
       .why-grid { gap: 35px; }
       .why-image, .why-image img { min-height: 340px; }
       .quote-grid { gap: 25px; }
+      .price-detail-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 620px) {
       .container { width: min(100% - 30px, var(--max)); }
@@ -254,14 +263,24 @@
         <div class="section-head">
           <div class="eyebrow">Straightforward service options</div>
           <h2>Find your clean-yard routine.</h2>
-          <p>Every yard is different. Request a free quote and we'll confirm pricing based on your number of dogs, yard size, service frequency, and initial condition.</p>
+          <p>Simple starting rates for yards up to ¼ acre and one dog. Your final quote is confirmed based on dog count, yard size, initial condition, disposal preference, and route availability.</p>
         </div>
         <div class="price-grid">
-          <article class="price-card"><div class="tag">Most consistent</div><h3>Weekly</h3><p>A regular reset to help keep your yard ready for play, relaxing, and everyday life.</p><a class="button" href="#quote">Get a free quote ↗</a></article>
-          <article class="price-card featured"><div class="tag">Every other week</div><h3>Biweekly</h3><p>A flexible routine for households that want dependable help without a weekly visit.</p><a class="button" href="#quote">Get a free quote ↗</a></article>
-          <article class="price-card"><div class="tag">Fresh start</div><h3>One-time</h3><p>For a yard that needs attention before guests, a gathering, or a new recurring plan.</p><a class="button" href="#quote">Get a free quote ↗</a></article>
+          <article class="price-card"><div class="tag">Most consistent</div><h3>Weekly</h3><p class="price-amount">$25 <small>/ visit</small></p><p>A regular reset to keep your yard ready for play, relaxing, and everyday life.</p><a class="button" href="#quote">Get a free quote ↗</a></article>
+          <article class="price-card featured"><div class="tag">Every other week</div><h3>Biweekly</h3><p class="price-amount">$38 <small>/ visit</small></p><p>A flexible routine for households that want dependable help without a weekly visit.</p><a class="button" href="#quote">Get a free quote ↗</a></article>
+          <article class="price-card"><div class="tag">Fresh start</div><h3>One-time</h3><p class="price-amount">$85 <small>/ starting price</small></p><p>For a yard that needs attention before guests, a gathering, or a new recurring plan.</p><a class="button" href="#quote">Get a free quote ↗</a></article>
         </div>
-        <p class="price-note">Quotes are confirmed before service. Additional charges may apply for larger yards, multiple dogs, or unusually heavy initial cleanups. Service and disposal arrangements will be confirmed before your first visit.</p>
+        <div class="price-details">
+          <h3>What affects your quote?</h3>
+          <div class="price-detail-grid">
+            <div><strong>Additional dogs</strong><p>Weekly: +$5 per additional dog. Biweekly: +$5 per additional dog. Four or more dogs: custom quote.</p></div>
+            <div><strong>Yard size</strong><p>¼–½ acre: +$5 per visit. ½–¾ acre: +$10 per visit. ¾–1 acre: +$15 per visit.</p></div>
+            <div><strong>Initial cleanup</strong><p>When a yard needs extra work before recurring service, an additional initial-cleanup charge starts at $50. The amount is confirmed before service.</p></div>
+            <div><strong>Waste disposal</strong><p>Place bagged waste in your outdoor trash bin at no extra charge, or ask for off-site removal. Any removal fee will be included in your quote.</p></div>
+            <div><strong>Travel</strong><p>No travel charge within our core area of Bear, Newark, and Glasgow. New Castle, Middletown, and other locations are quoted individually based on route and distance.</p></div>
+          </div>
+        </div>
+        <p class="price-note">Prices are starting rates for one dog and a yard up to ¼ acre. Larger yards, additional dogs, heavy buildup, off-site waste removal, and travel outside the core service area may change the quote. All pricing and disposal arrangements are confirmed with you before service.</p>
       </div>
     </section>
 
