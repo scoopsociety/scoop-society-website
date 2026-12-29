@@ -291,7 +291,8 @@
           <p><strong>SCOOP SOCIETY</strong><br>Pet Waste Removal<br>Bear · Newark · New Castle County, Delaware</p>
         </div>
         <div class="contact-card">
-          <form id="quote-form">
+          <form id="quote-form" action="https://formspree.io/f/xeakvyzk" method="POST">
+            <input type="hidden" name="_subject" value="SCOOP SOCIETY — New Quote Request">
             <div class="form-grid">
               <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required placeholder="First and last name"></div>
               <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
@@ -304,7 +305,7 @@
             </div>
             <button class="button" type="submit">Submit my free quote request ↗</button>
             <div id="form-message" role="status"></div>
-            <p class="form-note">Demo form: this preview does not send or store submissions. Connect it to your business email or a form service before publishing.</p>
+            <p class="form-note">After you submit, we'll receive your quote request and follow up with you.</p>
           </form>
         </div>
       </div>
@@ -335,14 +336,44 @@
       menuButton.textContent = '☰';
     }));
     document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('quote-form').addEventListener('submit', event => {
+    const quoteForm = document.getElementById('quote-form');
+    quoteForm.addEventListener('submit', async event => {
       event.preventDefault();
-      const data = new FormData(event.currentTarget);
-      const lines = [...data.entries()].filter(([,value]) => value).map(([key,value]) => `${key}: ${value}`);
       const message = document.getElementById('form-message');
+      const submitButton = quoteForm.querySelector('button[type="submit"]');
+      const originalButtonText = submitButton.textContent;
+
       message.style.display = 'block';
-      message.textContent = 'Your form is working in this preview, but it is not connected to an inbox yet. When we connect the form service, these details can be sent directly to SCOOP SOCIETY.';
-      console.info('Demo quote request:', Object.fromEntries(data.entries()));
+      message.textContent = 'Sending your quote request…';
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending…';
+
+      try {
+        const response = await fetch(quoteForm.action, {
+          method: 'POST',
+          body: new FormData(quoteForm),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          quoteForm.reset();
+          message.textContent = 'Thanks! Your quote request has been sent successfully. SCOOP SOCIETY will follow up with you soon.';
+        } else {
+          let errorMessage = 'We couldn’t send your request right now. Please try again in a moment.';
+          try {
+            const result = await response.json();
+            if (result.errors && result.errors.length) {
+              errorMessage = result.errors.map(error => error.message).join(' ');
+            }
+          } catch (_) {}
+          message.textContent = errorMessage;
+        }
+      } catch (error) {
+        message.textContent = 'Something went wrong while sending your request. Please check your connection and try again.';
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+      }
     });
   </script>
 </body>
